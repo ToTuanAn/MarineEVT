@@ -54,18 +54,21 @@ def evt_r1_loop(question, image_frames, model, tokenizer):
         outputs = model.generate(**inputs, max_new_tokens = 2048,
             use_cache = True, temperature = 1.0, min_p = 0.1)
         output_text = tokenizer.decode(outputs[0], skip_special_tokens=True)
-        output_text = output_text[output_text.find("assistant"):]
+
+        # get the last occurrence of "assistant" in the output_text and slice from there
+        new_assistant_id = output_text.rfind("assistant")
+        output_text = output_text[new_assistant_id:]
         output_text = output_text.replace("\n", "").replace("assistant", "")
 
         if "<answer>" in output_text:
             raw_response = output_text
-            print(f"Response: {raw_response}")
-            match = re.search(r'<answer>\s*(.*?)\s*</answer>', output_text, re.DOTALL)
-            
-            if match:
-                # group(1) is already stripped of surrounding whitespace by the \s* in regex
-                response = match.group(1) 
-                print(f"Response: {output_text}") # Optional: if you still want to see the raw text
+            # print(f"Response: {raw_response}")
+            all_matches = re.findall(r'<answer>\s*(.*?)\s*</answer>', output_text, re.IGNORECASE | re.DOTALL)
+
+            if all_matches:
+                # Grab the LAST match, which is the final, complete answer
+                response = all_matches[-1].strip()
+                print("Response: ", raw_response)
                 print(f"Processed Answer: {response}")
                 
                 break # Only break when we have successfully extracted the complete answer
@@ -115,7 +118,7 @@ if __name__ == "__main__":
     MODEL_PATH = "Qwen/Qwen3-VL-2B-Instruct"
 
     model = AutoModelForVision2Seq.from_pretrained(
-        "/home/tato/MarineEVT/merged_hf_model",
+        "/project/marieninst/an/marineevt/checkpoint/merged_hf_model/merged_hf_model",
         torch_dtype=torch.float16,  # or torch.bfloat16 depending on your hardware
         device_map="auto",
         trust_remote_code=True      # Highly recommended for Qwen models
@@ -140,7 +143,10 @@ if __name__ == "__main__":
             with open(f"{subdimension}/multi_turn_data_ver2.json") as f:
                 data = json.load(f)
 
-            for item in data["data"]:
+            os.makedirs(f"{RESULT_PATH}/{dimension_name}", exist_ok=True)
+            os.makedirs(f"{RESULT_PATH}/{dimension_name}/{subdimension_name}", exist_ok=True)
+
+            for idx, item in enumerate(data["data"]):
                 previous_name, previous_tool = None, None
                 video_id = item["video_id"]
       
@@ -151,9 +157,13 @@ if __name__ == "__main__":
 
                 item["response"] = response
                 item["raw_response"] = raw_response
-            
-            os.makedirs(f"{RESULT_PATH}/{dimension_name}", exist_ok=True)
-            os.makedirs(f"{RESULT_PATH}/{dimension_name}/{subdimension_name}", exist_ok=True)
+
+                print("Processed item: ", idx, "Response: ", response)
+
+                if idx % 5 == 0:
+                    print(f"Processed {idx} items in {dimension_name}/{subdimension_name}")
+                    with open(f"{RESULT_PATH}/{dimension_name}/{subdimension_name}/response.json", "w") as f:
+                        json.dump(data, f, indent=4) 
 
             with open(f"{RESULT_PATH}/{dimension_name}/{subdimension_name}/response.json", "w") as f:
                 json.dump(data, f, indent=4) 

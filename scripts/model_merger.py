@@ -71,16 +71,16 @@ from verl.utils import hf_processor, hf_tokenizer
 def get_auto_model_for_vision2seq():
     """Return the available VL auto model class across transformers versions."""
 
-    try:
-        # Prefer the newer class when available. In transformers 4.x this class has
-        # a broader mapping than AutoModelForVision2Seq, and AutoModelForVision2Seq
-        # is deprecated for removal in v5.
-        from transformers import AutoModelForImageTextToText
-    except ImportError:
-        from transformers import AutoModelForVision2Seq
+    # try:
+    #     # Prefer the newer class when available. In transformers 4.x this class has
+    #     # a broader mapping than AutoModelForVision2Seq, and AutoModelForVision2Seq
+    #     # is deprecated for removal in v5.
+    #     from transformers import AutoModelForImageTextToText
+    # except ImportError:
+    #     from transformers import AutoModelForVision2Seq
 
-        return AutoModelForVision2Seq
-
+    #     return AutoModelForVision2Seq
+    from transformers import AutoModelForImageTextToText
     return AutoModelForImageTextToText
 
 AutoModelForVision2Seq = get_auto_model_for_vision2seq()
@@ -136,8 +136,9 @@ class BaseModelMerger(ABC):
         if self.model_config.architectures is None or len(self.model_config.architectures) == 0:
             # Try to infer from model_type if architectures is missing
             model_type = getattr(self.model_config, 'model_type', '').lower()
-            if 'vision' in model_type or 'vl' in model_type:
+            if 'vision' in model_type or 'qwen' in model_type:
                 return AutoModelForVision2Seq
+        
             elif 'causal' in model_type or 'gpt' in model_type or 'llama' in model_type or 'qwen' in model_type:
                 return AutoModelForCausalLM
             else:

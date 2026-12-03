@@ -208,8 +208,10 @@ class LLMGenerationManager:
         new_batch_size = padded_batch["input_ids"].shape[0]
         # new_batch_captions = np.array([active_batch.non_tensor_batch['batch_captions'][0] for _ in range(new_batch_size)], dtype=object)
         # new_batch_images = np.array([active_batch.non_tensor_batch['batch_images'][0] for _ in range(new_batch_size)], dtype=object)
-        new_batch_paths = np.array([active_batch.non_tensor_batch['images'][i] for i in range(new_batch_size)], dtype=object)
-        
+        new_batch_paths = [active_batch.non_tensor_batch['images'][i] for i in range(new_batch_size) if i < len(active_batch.non_tensor_batch['images'])]
+        while len(new_batch_paths) < new_batch_size:
+            new_batch_paths.append(new_batch_paths[-1])
+
         padded_active_batch = DataProto.from_dict(
             tensors={
                 k: v for k, v in padded_batch.items()

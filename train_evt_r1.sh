@@ -1,4 +1,4 @@
-export CUDA_VISIBLE_DEVICES=0,1,2,3,4
+export CUDA_VISIBLE_DEVICES=0,1,2
 export DATA_DIR='/project/marieninst/an/marineevt'
 
 export WG_BACKEND="ray"
@@ -6,11 +6,11 @@ export VLLM_ATTENTION_BACKEND=XFORMERS
 export RAY_gsc_rpc_server_reconnect_timeout_s=100
 export BASE_DIR=$(pwd)
 
-WAND_PROJECT="EVT-R1"
+WAND_PROJECT="tato-EVT-R1"
 RAY_DASHBOARD_ADDRESS="http://127.0.0.1:8266" # your head node address
 N_NODES=1
 
-n_gpus_per_node=5
+n_gpus_per_node=3
 train_batch_size=$[$n_gpus_per_node * 1]
 val_batch_size=$[$n_gpus_per_node * 1]
 actor_ppo_mini_batch_size=$[$n_gpus_per_node * 2]
@@ -67,14 +67,14 @@ ray job submit --address=$RAY_DASHBOARD_ADDRESS \
     actor_rollout_ref.rollout.n_agent=4 \
     actor_rollout_ref.rollout.temperature=1 \
     actor_rollout_ref.actor.state_masking=true \
-    trainer.logger="['wandb', 'console']" \
+    trainer.logger="['console', 'swanlab']" \
     +trainer.val_only=false \
     +trainer.val_before_train=false \
     trainer.default_hdfs_dir=null \
     trainer.n_gpus_per_node=$n_gpus_per_node \
     trainer.nnodes=1 \
-    trainer.save_freq=60 \
-    trainer.test_freq=60 \
+    trainer.save_freq=30 \
+    trainer.test_freq=30 \
     trainer.resume_from_path=null \
     trainer.project_name=$WAND_PROJECT \
     trainer.experiment_name=$EXPERIMENT_NAME \
