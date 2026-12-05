@@ -32,7 +32,7 @@
 - **[June 2026]** 🎉 Our paper has been accepted to **ECCV 2026**!
 - **[Dec 2026]** 🚀 Project website and code repository released.
 - **[Dec 2026]** 📊 Full dataset and annotations are released.
-- **[Dec 2026]** 🤗 Pre-trained model checkpoints can be downloaded via [link](https://www.google.com/url?sa=j&url=https%3A%2F%2Fhkustconnect-my.sharepoint.com%2F%3Au%3A%2Fr%2Fpersonal%2Ftato_connect_ust_hk%2F_layouts%2F15%2Fonedrive.aspx%3Fid%3D%252Fpersonal%252Ftato%255Fconnect%255Fust%255Fhk%252FDocuments%252FEVT%255FR1%252Fmerged%255Fhf%255Fmodel%252Ezip%26parent%3D%252Fpersonal%252Ftato%255Fconnect%255Fust%255Fhk%252FDocuments%252FEVT%255FR1%26share%3DcQpXGXrPUQIPSZv%255FJvZ632xtEgUCkU113hAoe9KpJQ2XWHMabQ&uct=1789536482&usg=Ll0kSlUVFkMj2yipb0Cv9VPRyGs.&opi=73833047&source=chat).
+- **[Dec 2026]** 🤗 Pre-trained model checkpoints can be downloaded via [link](https://hkustconnect-my.sharepoint.com/:f:/r/personal/tato_connect_ust_hk/_layouts/15/onedrive.aspx?id=%2Fpersonal%2Ftato%5Fconnect%5Fust%5Fhk%2FDocuments%2FEVT%5FR1&share=cgpcZAnFg1RwTZnfgZ6Gmm%2DwEgUDWFp%5FkMMbZqaHkyiqThODaw).
 
 ## 🌊 Overview
 
